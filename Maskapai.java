@@ -3,7 +3,7 @@ public class Maskapai {
     String nama;
     String negara;
 
-    public  Maskapai(String kode, String nama, String negara){
+    public Maskapai(String kode, String nama, String negara) {
         this.kode = kode;
         this.nama = nama;
         this.negara = negara;
