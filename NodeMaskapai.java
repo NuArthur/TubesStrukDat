@@ -2,7 +2,7 @@ public class NodeMaskapai {
     Maskapai data;
     NodeMaskapai next;
 
-    public NodeMaskapai(Maskapai data){
+    public NodeMaskapai(Maskapai data) {
         this.data = data;
         this.next = null;
     }
