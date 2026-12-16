@@ -23,10 +23,6 @@ public class Penerbangan {
         return tujuan;
     }
 
-    public void setTujuan(String tujuan) {
-        this.tujuan = tujuan;
-    }
-
     public int getJamBerangkat() {
         return jamBerangkat;
     }
@@ -37,10 +33,6 @@ public class Penerbangan {
 
     public int getKapasitas() {
         return kapasitas;
-    }
-
-    public void setKapasitas(int kapasitas) {
-        this.kapasitas = kapasitas;
     }
 
     @Override
