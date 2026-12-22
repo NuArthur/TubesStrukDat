@@ -49,6 +49,7 @@ public class SLLPenerbangan {
         if(current.data.getNomorPenerbangan().equalsIgnoreCase(nomorPenerbangan)){
             head = current.next;
             current.next = null;
+            return;
         }
 
         while (current.next != null) {
