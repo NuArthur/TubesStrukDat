@@ -1,13 +1,13 @@
 public class Penerbangan {
     String nomorPenerbangan;
     String tujuan;
-    int jamBerangkat;
+    Jam jamBerangkat;
     int kapasitas;
 
-    public Penerbangan(String nomorPenerbangan, String tujuan, int jamBerangkat, int kapasitas) {
+    public Penerbangan(String nomorPenerbangan, String tujuan, int jam, int menit, int kapasitas) {
         this.nomorPenerbangan = nomorPenerbangan;
         this.tujuan = tujuan;
-        this.jamBerangkat = jamBerangkat;
+        this.jamBerangkat = new Jam(jam, menit);
         this.kapasitas = kapasitas;
     }
 
@@ -23,12 +23,12 @@ public class Penerbangan {
         return tujuan;
     }
 
-    public int getJamBerangkat() {
+    public Jam getJamBerangkat() {
         return jamBerangkat;
     }
 
-    public void setJamBerangkat(int jamBerangkat) {
-        this.jamBerangkat = jamBerangkat;
+    public void setJamBerangkat(int jam, int menit) {
+        jamBerangkat = new Jam(jam, menit);
     }
 
     public int getKapasitas() {
@@ -38,6 +38,6 @@ public class Penerbangan {
     @Override
     public String toString() {
         return "Penerbangan [nomorPenerbangan=" + nomorPenerbangan + ", tujuan=" + tujuan
-                + ", jamBerangkat=" + jamBerangkat + ", kapasitas=" + kapasitas + "]";
+                + ", jamBerangkat=" + jamBerangkat.toString() + ", kapasitas=" + kapasitas + "]";
     }
 }
