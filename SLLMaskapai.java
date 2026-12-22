@@ -4,18 +4,21 @@ public class SLLMaskapai {
     public void insertSorted(Maskapai maskapai) {
         NodeMaskapai nn = new NodeMaskapai(maskapai);
         String kode = maskapai.getKode();
-        
-        if (head == null || kode.compareToIgnoreCase(head.data.getKode()) < 0) {
+
+        if (head == null) {
+            head = nn;
+        } else if (kode.compareToIgnoreCase(head.data.getKode()) < 0) {
             nn.next = head;
             head = nn;
             return;
+        } else {
+            NodeMaskapai current = head;
+            while (current.next != null && kode.compareToIgnoreCase(current.next.data.getKode()) > 0) {
+                current = current.next;
+            }
+            nn.next = current.next;
+            current.next = nn;
         }
-        NodeMaskapai current = head;
-        while (current.next != null && kode.compareToIgnoreCase(current.next.data.getKode()) > 0) {
-            current = current.next;
-        }
-        nn.next = current.next;
-        current.next = nn;
     }
 
     public NodeMaskapai search(String kode) {
