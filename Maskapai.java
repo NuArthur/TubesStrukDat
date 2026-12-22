@@ -2,11 +2,13 @@ public class Maskapai {
     String kode;
     String nama;
     String negara;
+    SLLPenerbangan penerbangan;
 
     public Maskapai(String kode, String nama, String negara) {
         this.kode = kode;
         this.nama = nama;
         this.negara = negara;
+        this.penerbangan = new SLLPenerbangan();
     }
 
     public String getKode() {
@@ -33,6 +35,10 @@ public class Maskapai {
         this.negara = negara;
     }
 
+    public SLLPenerbangan getPenerbangan() {
+        return penerbangan;
+    }
+    
     @Override
     public String toString() {
         return "Maskapai [kode=" + kode + ", nama=" + nama + ", negara=" + negara + "]";
