@@ -9,14 +9,14 @@ public class Jam {
 
     public void setJam(int jam) {
         if (jam < 0 || jam > 23) {
-            throw new IllegalArgumentException("Jam harus 0-23");
+            System.out.println("Jam harus 0-23");;
         }
         this.jam = jam;
     }
 
     public void setMenit(int menit) {
         if (menit < 0 || menit > 59) {
-            throw new IllegalArgumentException("Menit harus 0-59");
+            System.out.println("Menit harus 0-59");;
         }
         this.menit = menit;
     }
