@@ -5,7 +5,7 @@ public class SLLMaskapai {
         NodeMaskapai nn = new NodeMaskapai(maskapai);
         String kode = maskapai.getKode();
 
-        if (head == null) {
+        if (isEmpty()) {
             head = nn;
         } else if (kode.compareToIgnoreCase(head.data.getKode()) < 0) {
             nn.next = head;
@@ -22,6 +22,11 @@ public class SLLMaskapai {
     }
 
     public NodeMaskapai search(String kode) {
+        if(isEmpty()){
+            System.out.println("Tidak ada maskapai");
+            return null;
+        }
+
         NodeMaskapai current = head;
         while (current != null) {
             if (current.data.getKode().equalsIgnoreCase(kode)) {
@@ -33,10 +38,23 @@ public class SLLMaskapai {
     }
 
     public void printList() {
+        if(isEmpty()){
+            System.out.println("Tidak ada maskapai");
+            return;
+        }
+
         NodeMaskapai current = head;
+
         while (current != null) {
             System.out.println(current.toString() + "");
             current = current.next;
         }
+    }
+    
+    public boolean isEmpty(){
+        if(head == null){
+            return true;
+        }
+        return false;
     }
 }
