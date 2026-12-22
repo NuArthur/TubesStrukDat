@@ -3,34 +3,30 @@ public class SLLMaskapai {
 
     public void insertSorted(Maskapai maskapai) {
         NodeMaskapai nn = new NodeMaskapai(maskapai);
-        NodeMaskapai current = head;
-
-        if (head == null) {
-            nn.next = null;
-            head = nn;
-            return;
-        }  else if(Integer.parseInt(nn.data.getKode()) < Integer.parseInt(current.data.getKode())){
+        String kode = maskapai.getKode();
+        
+        if (head == null || kode.compareToIgnoreCase(head.data.getKode()) < 0) {
             nn.next = head;
             head = nn;
             return;
-        } else {
-            while(current.next != null && Integer.parseInt(nn.data.getKode()) > Integer.parseInt(current.next.data.getKode())){
-                current = current.next;
-            }
-            nn.next = current.next;
-            current.next = nn;
         }
+        NodeMaskapai current = head;
+        while (current.next != null && kode.compareToIgnoreCase(current.next.data.getKode()) > 0) {
+            current = current.next;
+        }
+        nn.next = current.next;
+        current.next = nn;
     }
 
     public NodeMaskapai search(String kode) {
-    NodeMaskapai current = head;
-    while (current != null) {
-        if (current.data.getKode().equals(kode)) {
-            return current;
+        NodeMaskapai current = head;
+        while (current != null) {
+            if (current.data.getKode().equalsIgnoreCase(kode)) {
+                return current;
+            }
+            current = current.next;
         }
-        current = current.next;
-    }
-    return null;
+        return null;
     }
 
     public void printList() {
