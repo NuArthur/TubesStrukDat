@@ -13,7 +13,7 @@ public class SLLPenerbangan {
             head = nn;
             return;
         } else {
-            while (current.next != null && !nn.data.getJamBerangkat().sebelum(current.data.getJamBerangkat())) {
+            while (current.next != null && !nn.data.getJamBerangkat().sebelum(current.next.data.getJamBerangkat())) {
                 current = current.next;
             }
             nn.next = current.next;
@@ -42,12 +42,11 @@ public class SLLPenerbangan {
         while (current.next != null) {
             if (current.next.data.getNomorPenerbangan().equalsIgnoreCase(nomorPenerbangan)) {
                 current.next = current.next.next;
-                current.next.next = null;
                 return;
             }
             current = current.next;
         }
-        
+
         return;
     }
 
