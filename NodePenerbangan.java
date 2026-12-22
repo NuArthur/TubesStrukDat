@@ -1,12 +1,10 @@
 public class NodePenerbangan {
     Penerbangan data;
-    NodePenerbangan left;
-    NodePenerbangan right;
+    NodePenerbangan next;
 
     public NodePenerbangan(Penerbangan data) {
         this.data = data;
-        this.left = null;
-        this.right = null;
+        this.next = null;
     }
 
     @Override
