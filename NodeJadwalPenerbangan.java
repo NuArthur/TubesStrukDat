@@ -6,7 +6,7 @@ public class NodeJadwalPenerbangan {
     public NodeJadwalPenerbangan(Penerbangan data) {
         this.data = data;
         this.left = null;
-        this.left = null;
+        this.right = null;
     }
 
     @Override
