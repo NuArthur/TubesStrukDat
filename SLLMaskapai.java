@@ -45,41 +45,49 @@ public class SLLMaskapai {
     }
 
     public int jumlahPenerbangan(NodeMaskapai maskapai) {
-        if (isEmpty()) {
+        if (maskapai == null) {
             throw new IllegalArgumentException("Tidak ada maskapai");
         }
+
         SLLPenerbangan penerbangan = maskapai.data.getPenerbangan();
         NodePenerbangan current = penerbangan.head;
         int jumlah = 0;
+
         while (current != null) {
             jumlah += 1;
+            current = current.next;
         }
         return jumlah;
     }
 
-    public String tujuanTerbanyak(NodeMaskapai maskapai){
+    public String tujuanTerbanyak(NodeMaskapai maskapai) {
+        if (maskapai == null) {
+            throw new IllegalArgumentException("Tidak ada maskapai");
+        }
+
+        String tujuan = "";
         SLLPenerbangan penerbangan = maskapai.data.getPenerbangan();
         NodePenerbangan current = penerbangan.head;
         HashMap<String, Integer> count = new HashMap<>();
-        String tujuan = "";
-        if(isEmpty()){
-            throw new IllegalArgumentException("Tidak ada maskapai");
-        } else if(penerbangan.isEmpty()){
+
+        if (penerbangan.isEmpty()) {
             throw new IllegalArgumentException("Tidak ada penerbangan");
         } else {
-            while(current != null){
-            count.put(current.data.getTujuan(), +1);
-        }
-        for (Map.Entry<String, Integer> entry : count.entrySet()) {
-            if(tujuan.equalsIgnoreCase("")){
-                tujuan = entry.getKey();
-            } else {
-                if (count.get(tujuan) < entry.getValue()){
+            while (current != null) {
+                int countTemp = count.getOrDefault(current.data.getTujuan().toUpperCase().trim(), 0);
+                count.put(current.data.getTujuan().toUpperCase().trim(), countTemp += 1);
+                current = current.next;
+            }
+            for (Map.Entry<String, Integer> entry : count.entrySet()) {
+                if (tujuan.equalsIgnoreCase("")) {
                     tujuan = entry.getKey();
+                } else {
+                    if (count.getOrDefault(tujuan, 0) < entry.getValue()) {
+                        tujuan = entry.getKey();
+                    }
                 }
             }
-        }
-        return tujuan;
+            return tujuan;
         }
     }
 
