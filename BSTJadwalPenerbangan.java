@@ -58,7 +58,6 @@ public class BSTJadwalPenerbangan {
                 temp.left = current.left;
                 current.left = null;
                 current.right = null;
-                System.out.println("Penerbangan pada BST berhasil dihapus");
                 return temp;
             }
         } else {
@@ -82,16 +81,39 @@ public class BSTJadwalPenerbangan {
     }
 
     public void inOrder() {
-        inOrderSec(root);
+        if(!isEmpty()){
+            inOrderSec(root);
+            return;
+        }
+        System.out.println("Penerbangan tidak ditemukan pada BST");
     }
 
-    public void inOrderSec(NodeJadwalPenerbangan current) {
+    private void inOrderSec(NodeJadwalPenerbangan current) {
         if(current == null){
-            System.out.println("Penerbangan tidak ditemukan pada BST");
+            return;
         } 
         inOrderSec(current.left);
         System.out.println(current.data.toString());
         inOrderSec(current.right);
+    }
+
+    public void rentangJam(Jam batasAwal, Jam batasAkhir){
+        if(!isEmpty()){
+            rentangJam(root, batasAwal, batasAkhir);
+            return;
+        }
+        System.out.println("Penerbangan tidak ditemukan pada BST");
+    }
+
+    private void rentangJam(NodeJadwalPenerbangan current, Jam batasAwal, Jam batasAkhir){
+        if(current == null){
+            return;
+        } 
+        rentangJam(current.left, batasAwal, batasAkhir);
+        if(!current.data.getJamBerangkat().sebelum(batasAwal) && !batasAkhir.sebelum(current.data.jamBerangkat)){
+                System.out.println(current.data.toString());
+        }
+        rentangJam(current.right, batasAwal, batasAkhir);
     }
 
     public boolean isEmpty() {
