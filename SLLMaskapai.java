@@ -7,9 +7,12 @@ public class SLLMaskapai {
 
         if (isEmpty()) {
             head = nn;
+            System.out.println("Maskapai berhasil ditambah");
+            return;
         } else if (kode.compareToIgnoreCase(head.data.getKode()) < 0) {
             nn.next = head;
             head = nn;
+            System.out.println("Maskapai berhasil ditambah");
             return;
         } else {
             NodeMaskapai current = head;
@@ -18,6 +21,8 @@ public class SLLMaskapai {
             }
             nn.next = current.next;
             current.next = nn;
+            System.out.println("Maskapai berhasil ditambah");
+            return;
         }
     }
 
