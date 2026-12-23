@@ -7,10 +7,12 @@ public class SLLPenerbangan {
 
         if (isEmpty()) {
             head = nn;
+            System.out.println("Penerbangan pada MLL berhasil ditambah");
             return;
         } else if (nn.data.getJamBerangkat().sebelum(current.data.getJamBerangkat())) {
             nn.next = head;
             head = nn;
+            System.out.println("Penerbangan pada MLL berhasil ditambah");
             return;
         } else {
             while (current.next != null && !nn.data.getJamBerangkat().sebelum(current.next.data.getJamBerangkat())) {
@@ -18,6 +20,8 @@ public class SLLPenerbangan {
             }
             nn.next = current.next;
             current.next = nn;
+            System.out.println("Penerbangan pada MLL berhasil ditambah");
+            return;
         }
     }
 
@@ -49,17 +53,19 @@ public class SLLPenerbangan {
         if(current.data.getNomorPenerbangan().equalsIgnoreCase(nomorPenerbangan)){
             head = current.next;
             current.next = null;
+            System.out.println("Penerbangan pada MLL berhasil dihapus");
             return;
         }
 
         while (current.next != null) {
             if (current.next.data.getNomorPenerbangan().equalsIgnoreCase(nomorPenerbangan)) {
                 current.next = current.next.next;
+                System.out.println("Penerbangan pada MLL berhasil dihapus");
                 return;
             }
             current = current.next;
         }
-
+        System.out.println("Penerbangan pada MLL tidak ditemukan");
         return;
     }
 
