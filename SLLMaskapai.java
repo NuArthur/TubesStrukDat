@@ -1,3 +1,6 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class SLLMaskapai {
     NodeMaskapai head;
 
@@ -27,9 +30,8 @@ public class SLLMaskapai {
     }
 
     public NodeMaskapai search(String kode) {
-        if(isEmpty()){
-            System.out.println("Tidak ada maskapai");
-            return null;
+        if (isEmpty()) {
+            throw new IllegalArgumentException("Tidak ada maskapai");
         }
 
         NodeMaskapai current = head;
@@ -42,8 +44,47 @@ public class SLLMaskapai {
         return null;
     }
 
-    public void printList() {
+    public int jumlahPenerbangan(NodeMaskapai maskapai) {
+        if (isEmpty()) {
+            throw new IllegalArgumentException("Tidak ada maskapai");
+        }
+        SLLPenerbangan penerbangan = maskapai.data.getPenerbangan();
+        NodePenerbangan current = penerbangan.head;
+        int jumlah = 0;
+        while (current != null) {
+            jumlah += 1;
+        }
+        return jumlah;
+    }
+
+    public String tujuanTerbanyak(NodeMaskapai maskapai){
+        SLLPenerbangan penerbangan = maskapai.data.getPenerbangan();
+        NodePenerbangan current = penerbangan.head;
+        HashMap<String, Integer> count = new HashMap<>();
+        String tujuan = "";
         if(isEmpty()){
+            throw new IllegalArgumentException("Tidak ada maskapai");
+        } else if(penerbangan.isEmpty()){
+            throw new IllegalArgumentException("Tidak ada penerbangan");
+        } else {
+            while(current != null){
+            count.put(current.data.getTujuan(), +1);
+        }
+        for (Map.Entry<String, Integer> entry : count.entrySet()) {
+            if(tujuan.equalsIgnoreCase("")){
+                tujuan = entry.getKey();
+            } else {
+                if (count.get(tujuan) < entry.getValue()){
+                    tujuan = entry.getKey();
+                }
+            }
+        }
+        return tujuan;
+        }
+    }
+
+    public void printList() {
+        if (isEmpty()) {
             System.out.println("Tidak ada maskapai");
             return;
         }
@@ -55,9 +96,9 @@ public class SLLMaskapai {
             current = current.next;
         }
     }
-    
-    public boolean isEmpty(){
-        if(head == null){
+
+    public boolean isEmpty() {
+        if (head == null) {
             return true;
         }
         return false;
