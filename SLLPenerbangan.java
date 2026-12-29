@@ -26,7 +26,7 @@ public class SLLPenerbangan {
     }
 
     public NodePenerbangan search(String nomorPenerbangan) {
-        if(isEmpty()){
+        if (isEmpty()) {
             throw new IllegalArgumentException("Tidak ada penerbangan");
         }
 
@@ -41,14 +41,14 @@ public class SLLPenerbangan {
         return null;
     }
 
-    public void delete(Penerbangan penerbangan){
-        if(isEmpty()){
+    public void delete(Penerbangan penerbangan) {
+        if (isEmpty()) {
             throw new IllegalArgumentException("Tidak ada penerbangan");
         }
 
         NodePenerbangan current = head;
 
-        if(current.data.equals(penerbangan)){
+        if (current.next.data.equals(penerbangan)) {
             head = current.next;
             current.next = null;
             System.out.println("Penerbangan pada MLL berhasil dihapus");
@@ -56,7 +56,7 @@ public class SLLPenerbangan {
         }
 
         while (current.next != null) {
-            if (current.data.equals(penerbangan)) {
+            if (current.next.data.equals(penerbangan)) {
                 current.next = current.next.next;
                 System.out.println("Penerbangan pada MLL berhasil dihapus");
                 return;
@@ -68,7 +68,7 @@ public class SLLPenerbangan {
     }
 
     public void printList() {
-        if(isEmpty()){
+        if (isEmpty()) {
             throw new IllegalArgumentException("Tidak ada penerbangan");
         }
 
@@ -80,8 +80,8 @@ public class SLLPenerbangan {
         }
     }
 
-    public boolean isEmpty(){
-        if(head == null){
+    public boolean isEmpty() {
+        if (head == null) {
             return true;
         }
         return false;
