@@ -37,7 +37,7 @@ public class Penerbangan {
 
     @Override
     public String toString() {
-        return "Penerbangan [nomorPenerbangan=" + nomorPenerbangan + ", tujuan=" + tujuan
-                + ", jamBerangkat=" + jamBerangkat.toString() + ", kapasitas=" + kapasitas + "]";
+        return "Penerbangan [nomorPenerbangan= " + nomorPenerbangan + ", tujuan= " + tujuan
+                + ", jamBerangkat= " + jamBerangkat.toString() + ", kapasitas= " + kapasitas + "]";
     }
 }
