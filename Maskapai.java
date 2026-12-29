@@ -38,9 +38,9 @@ public class Maskapai {
     public SLLPenerbangan getPenerbangan() {
         return penerbangan;
     }
-    
+
     @Override
     public String toString() {
-        return "Maskapai [kode=" + kode + ", nama=" + nama + ", negara=" + negara + "]";
+        return "Maskapai [kode= " + kode + ", nama= " + nama + ", negara= " + negara + "]";
     }
 }
