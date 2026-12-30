@@ -22,7 +22,7 @@ public class JadwalPenerbanganMaskapai {
             System.out.println("11. Maskapai dengan penerbangan terbanyak");
             System.out.println("12. Cari penerbangan alternatif");
             System.out.println("0. Keluar");
-            pilihan = bacaAngka("Pilih menu: ", 0, 11);
+            pilihan = bacaAngka("Pilih menu: ", 0, 12);
 
             switch (pilihan) {
                 case 1 -> tambahMaskapai();
@@ -168,7 +168,6 @@ public class JadwalPenerbanganMaskapai {
         Penerbangan p = list.search(nomor).data;
         Jam jam = bacaJam("Jam berangkat baru:");
 
-        // harus dihapus sebelum jam diubah, karena jam adalah kunci urutan
         list.delete(p); // lepas dari MLL
         jadwal.delete(p); // lepas dari BST
         p.setJamBerangkat(jam.jam, jam.menit); // ubah jam
